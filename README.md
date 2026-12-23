@@ -66,7 +66,7 @@ turkce-diyalog-projesi/
 │   └── inference.py              # 3 modelle yan yana canlı sohbet ve hızlı karşılaştırmalı demo betiği
 ├── models/                       # Eğitilmiş ağırlıklar (tfidf_baseline.pkl, seq2seq_transformer.pt, gpt2_lora_best/)
 ├── results/                      # EDA grafikleri, Loss/PPL eğrileri, experiments_model_c.csv ve results/model_c/
-└── report/                       # Proje raporları (Ara_Rapor_Deliverable2 ve Final_Raporu_Deliverable3 PDF/DOCX)
+└── report/                       # Teslim raporları (Deliverable 2, Deliverable 3 Final Raporu ve Deliverable 4 Sunumu PPTX/PDF)
 ```
 
 ---
