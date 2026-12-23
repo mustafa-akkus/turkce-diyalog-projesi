@@ -2,8 +2,15 @@ import os
 import sys
 import json
 import math
+import argparse
 from collections import Counter
-from model import TfidfRetrievalBaseline
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader
+
+from preprocessing import SubwordBPETokenizer
+from model import TfidfRetrievalBaseline, Seq2SeqTransformer
+from train import DiyalogSeq2SeqDataset, dinamik_pad_collate
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -11,7 +18,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 def ngram_olustur(kelimeler, n):
     """Kelime listesinden n-gram'ları üretir."""
-    return [tuple(kelimeler[i:i + n]) for i in range(len(kelimeler) - n + 1)]
+    return [tuple(kelimeler[i : i + n]) for i in range(len(kelimeler) - n + 1)]
 
 
 def bleu_hesapla(referans_kelimeler, tahmin_kelimeler, max_n=4):
@@ -22,7 +29,6 @@ def bleu_hesapla(referans_kelimeler, tahmin_kelimeler, max_n=4):
     if not tahmin_kelimeler or not referans_kelimeler:
         return 0.0
 
-    # Kısalık Cezası (Brevity Penalty)
     ref_uzunluk = len(referans_kelimeler)
     tahmin_uzunluk = len(tahmin_kelimeler)
     if tahmin_uzunluk > ref_uzunluk:
@@ -41,10 +47,8 @@ def bleu_hesapla(referans_kelimeler, tahmin_kelimeler, max_n=4):
         tahmin_sayac = Counter(tahmin_ngrams)
         ref_sayac = Counter(ref_ngrams)
 
-        # Kırpılmış (Clipped) eşleşme sayısı
         eslesme = sum(min(sayi, ref_sayac[gram]) for gram, sayi in tahmin_sayac.items())
 
-        # Smoothing (n > 1 için 0 çıkmasını önlemek adına küçük +0.1 ekleme)
         if n == 1:
             kesinlik = eslesme / len(tahmin_ngrams)
         else:
@@ -59,7 +63,7 @@ def bleu_hesapla(referans_kelimeler, tahmin_kelimeler, max_n=4):
 
 def rouge_n_hesapla(referans_kelimeler, tahmin_kelimeler, n=1):
     """
-    ROUGE-N (ROUGE-1 ve ROUGE-2) F1 ve Recall (Hatırlama) skoru hesaplaması.
+    ROUGE-N (ROUGE-1 ve ROUGE-2) F1 skoru hesaplaması.
     """
     if not referans_kelimeler or not tahmin_kelimeler:
         return 0.0
@@ -80,14 +84,12 @@ def rouge_n_hesapla(referans_kelimeler, tahmin_kelimeler, n=1):
 
     if recall + precision == 0:
         return 0.0
-    f1 = (2 * precision * recall) / (precision + recall)
-    return f1
+    return (2 * precision * recall) / (precision + recall)
 
 
 def en_uzun_ortak_altdizi_uzunlugu(x, y):
     """
     ROUGE-L için iki kelime dizisi arasındaki En Uzun Ortak Alt-Dizi (LCS) uzunluğunu bulur.
-    Performans için ilk 75 kelime üzerinden hesaplanır.
     """
     x = x[:75]
     y = y[:75]
@@ -121,9 +123,9 @@ def rouge_l_hesapla(referans_kelimeler, tahmin_kelimeler):
     return (2 * precision * recall) / (precision + recall)
 
 
-def veri_setini_degerlendir(model, veri_listesi, veri_adi="Test"):
-    """Verilen veri seti üzerinde BLEU ve ROUGE metriklerini hesaplar."""
-    print(f"{veri_adi} seti ({len(veri_listesi)} örnek) üzerinde tahmin yapılıyor...")
+def baseline_veri_setini_degerlendir(model, veri_listesi, veri_adi="Test"):
+    """TF-IDF Baseline modeli için BLEU ve ROUGE metriklerini hesaplar."""
+    print(f"[Baseline] {veri_adi} seti ({len(veri_listesi)} örnek) üzerinde tahmin yapılıyor...")
     temiz_sorular = [k["clean_input"] for k in veri_listesi]
     indeksler, benzerlik_skorlari = model.toplu_tahmin(temiz_sorular)
 
@@ -161,7 +163,7 @@ def veri_setini_degerlendir(model, veri_listesi, veri_adi="Test"):
             "kosinus_benzerligi": benzerlik,
             "bleu1": b1,
             "rouge1": r1,
-            "rougel": rl
+            "rougel": rl,
         })
 
     n = len(veri_listesi)
@@ -172,25 +174,153 @@ def veri_setini_degerlendir(model, veri_listesi, veri_adi="Test"):
         "ROUGE-1": (sum(rouge1_list) / n) * 100,
         "ROUGE-2": (sum(rouge2_list) / n) * 100,
         "ROUGE-L": (sum(rougel_list) / n) * 100,
-        "Ortalama Kosinüs Benzerliği": (sum(benzerlik_skorlari) / n) * 100
+        "Ortalama Kosinüs Benzerliği": (sum(benzerlik_skorlari) / n) * 100,
     }
     return ozet_metrikler, detayli_sonuclar
 
 
-def hata_analizi_kaydet(detayli_sonuclar, dosya_yolu):
+@torch.no_grad()
+def seq2seq_perplexity_hesapla(model, veri_listesi, tokenizer, device="cpu"):
+    """Seq2Seq Transformer modelinin veri seti üzerindeki Cross-Entropy Loss ve Perplexity (PPL) değerini hesaplar."""
+    model.eval()
+    dataset = DiyalogSeq2SeqDataset(veri_listesi, tokenizer, max_input_len=32, max_output_len=36)
+    loader = DataLoader(dataset, batch_size=128, shuffle=False, collate_fn=lambda b: dinamik_pad_collate(b, tokenizer.PAD_ID))
+
+    toplam_loss = 0.0
+    toplam_token = 0
+    for src, tgt_in, tgt_out in loader:
+        src, tgt_in, tgt_out = src.to(device), tgt_in.to(device), tgt_out.to(device)
+        loss, gecerli = model.forward_loss(src, tgt_in, tgt_out)
+        toplam_loss += loss.item() * gecerli
+        toplam_token += gecerli
+
+    ort_loss = toplam_loss / max(1, toplam_token)
+    ppl = math.exp(min(ort_loss, 20.0))
+    return ort_loss, ppl
+
+
+def seq2seq_veri_setini_degerlendir(model, tokenizer, veri_listesi, veri_adi="Test", device="cpu"):
     """
-    Yönerge Madde 14 (Error Analysis):
-    En başarılı 5 örneği ve en başarısız 5 örneği seçip raporlar.
+    Seq2Seq Transformer modeli için Perplexity (PPL), BLEU-1/2/4 ve ROUGE-1/2/L
+    metriklerini ve nitel örnek üretimleri hesaplar.
     """
-    # ROUGE-1 ve Kosinüs benzerliği ortalamasına göre sırala
+    print(f"[Seq2Seq Transformer] {veri_adi} seti ({len(veri_listesi)} örnek) üzerinde değerlendirme yapılıyor...")
+    ort_loss, ppl = seq2seq_perplexity_hesapla(model, veri_listesi, tokenizer, device=device)
+
+    sorular = [k["clean_input"] for k in veri_listesi]
+    uretilen_cevaplar = model.toplu_uret(
+        sorular,
+        tokenizer,
+        batch_boyutu=160,
+        max_input_len=32,
+        max_output_len=26,
+        repetition_penalty=1.25,
+        device=device,
+    )
+
+    bleu1_list, bleu2_list, bleu4_list = [], [], []
+    rouge1_list, rouge2_list, rougel_list = [], [], []
+    detayli_sonuclar = []
+
+    for i, kayit in enumerate(veri_listesi):
+        ref_kelimeler = kayit["clean_output"].split()
+        tahmin_kelimeler = uretilen_cevaplar[i].split()
+
+        b1 = bleu_hesapla(ref_kelimeler, tahmin_kelimeler, max_n=1)
+        b2 = bleu_hesapla(ref_kelimeler, tahmin_kelimeler, max_n=2)
+        b4 = bleu_hesapla(ref_kelimeler, tahmin_kelimeler, max_n=4)
+
+        r1 = rouge_n_hesapla(ref_kelimeler, tahmin_kelimeler, n=1)
+        r2 = rouge_n_hesapla(ref_kelimeler, tahmin_kelimeler, n=2)
+        rl = rouge_l_hesapla(ref_kelimeler, tahmin_kelimeler)
+
+        bleu1_list.append(b1)
+        bleu2_list.append(b2)
+        bleu4_list.append(b4)
+        rouge1_list.append(r1)
+        rouge2_list.append(r2)
+        rougel_list.append(rl)
+
+        detayli_sonuclar.append({
+            "test_sorusu": kayit["input"],
+            "gercek_cevap": kayit["output"],
+            "gercek_temiz": kayit["clean_output"],
+            "tahmin_cevap": uretilen_cevaplar[i],
+            "bleu1": b1,
+            "rouge1": r1,
+            "rougel": rl,
+        })
+
+    n = len(veri_listesi)
+    ozet_metrikler = {
+        "BLEU-1": (sum(bleu1_list) / n) * 100,
+        "BLEU-2": (sum(bleu2_list) / n) * 100,
+        "BLEU-4": (sum(bleu4_list) / n) * 100,
+        "ROUGE-1": (sum(rouge1_list) / n) * 100,
+        "ROUGE-2": (sum(rouge2_list) / n) * 100,
+        "ROUGE-L": (sum(rougel_list) / n) * 100,
+        "Cross-Entropy Loss": ort_loss,
+        "Perplexity (PPL)": ppl,
+    }
+    return ozet_metrikler, detayli_sonuclar
+
+
+def karsilastirma_grafigi_ciz(base_test, seq_test, sonuc_klasoru):
+    """TF-IDF Baseline ve İlk Seq2Seq Transformer modellerinin metriklerini yan yana görselleştirir."""
+    try:
+        import numpy as np
+        import matplotlib.pyplot as plt
+
+        metrik_adlari = ["BLEU-1", "BLEU-2", "BLEU-4", "ROUGE-1", "ROUGE-2", "ROUGE-L"]
+        base_degerler = [base_test[m] for m in metrik_adlari]
+        seq_degerler = [seq_test[m] for m in metrik_adlari]
+
+        x = np.arange(len(metrik_adlari))
+        genislik = 0.36
+
+        fig, ax = plt.subplots(figsize=(9.5, 4.8))
+        bar1 = ax.bar(x - genislik / 2, base_degerler, genislik, label="TF-IDF Retrieval Baseline", color="#64748b", edgecolor="black")
+        bar2 = ax.bar(x + genislik / 2, seq_degerler, genislik, label="Seq2Seq Transformer (Initial DL Model)", color="#2563eb", edgecolor="black")
+
+        ax.set_ylabel("Skor (%)")
+        ax.set_title("Test Seti Performans Karşılaştırması: TF-IDF Baseline vs. Seq2Seq Transformer")
+        ax.set_xticks(x)
+        ax.set_xticklabels(metrik_adlari)
+        ax.grid(axis="y", linestyle=":", alpha=0.6)
+        ax.legend()
+
+        for bar in list(bar1) + list(bar2):
+            yukseklik = bar.get_height()
+            ax.annotate(
+                f"%{yukseklik:.2f}",
+                xy=(bar.get_x() + bar.get_width() / 2, yukseklik),
+                xytext=(0, 3),
+                textcoords="offset points",
+                ha="center",
+                va="bottom",
+                fontsize=8.5,
+            )
+
+        plt.tight_layout()
+        grafik_yolu = os.path.join(sonuc_klasoru, "model_karsilastirma_grafigi.png")
+        plt.savefig(grafik_yolu, dpi=150)
+        plt.close()
+        print(f"Karşılaştırma grafiği kaydedildi: {grafik_yolu}")
+    except ImportError:
+        pass
+
+
+def hata_analizi_kaydet(base_detaylar, seq_detaylar, dosya_yolu, seq_ornek_yolu):
+    """
+    5 doğru ve 5 hatalı örneği ve Seq2Seq nitel yanıt analizini kaydeder.
+    """
     sirali = sorted(
-        detayli_sonuclar,
+        base_detaylar,
         key=lambda x: (x["rouge1"] + x["kosinus_benzerligi"]) / 2,
-        reverse=True
+        reverse=True,
     )
 
     en_iyi_5 = sirali[:5]
-    # En kötü 5 için tamamen boş olmayan ama alakasız eşleşen örnekleri al
     en_kotu_5 = [x for x in reversed(sirali) if x["kosinus_benzerligi"] > 0.05][:5]
 
     metin = "=== ZORUNLU HATA ANALİZİ (ERROR ANALYSIS): 5 DOĞRU VE 5 HATALI ÖRNEK ===\n\n"
@@ -226,50 +356,127 @@ def hata_analizi_kaydet(detayli_sonuclar, dosya_yolu):
     with open(dosya_yolu, "w", encoding="utf-8") as f:
         f.write(metin)
 
+    if seq_detaylar:
+        seq_sirali = sorted(seq_detaylar, key=lambda x: x["rouge1"], reverse=True)
+        seq_iyi = seq_sirali[:5]
+        seq_hatali = [x for x in reversed(seq_sirali) if len(x["tahmin_cevap"].split()) >= 2][:5]
+
+        seq_metin = "=== SEQ2SEQ TRANSFORMER NİTEL ÜRETİM VE HATA ANALİZİ ===\n\n"
+        seq_metin += "1. BAŞARILI / YÜKSEK ÖRTÜŞMELİ 5 ÜRETİM ÖRNEĞİ:\n"
+        for idx, orn in enumerate(seq_iyi, 1):
+            seq_metin += (
+                f"\n[Seq2Seq Başarılı #{idx}] (ROUGE-1: %{orn['rouge1']*100:.2f} | BLEU-1: %{orn['bleu1']*100:.2f})\n"
+                f"- Soru             : {orn['test_sorusu']}\n"
+                f"- Referans Cevap   : {orn['gercek_cevap'][:200]}\n"
+                f"- Üretilen Cevap   : {orn['tahmin_cevap']}\n"
+            )
+
+        seq_metin += "\n\n2. KARŞILAŞILAN ZORLUKLAR / HATALI ÜRETİM ÖRNEKLERİ (HALÜSİNASYON & GENELLEME):\n"
+        for idx, orn in enumerate(seq_hatali, 1):
+            seq_metin += (
+                f"\n[Seq2Seq Hatalı #{idx}] (ROUGE-1: %{orn['rouge1']*100:.2f})\n"
+                f"- Soru             : {orn['test_sorusu']}\n"
+                f"- Referans Cevap   : {orn['gercek_cevap'][:200]}\n"
+                f"- Üretilen Cevap   : {orn['tahmin_cevap']}\n"
+                f"- Hata Nedeni      : Sıfırdan eğitilen hafif Seq2Seq modelinin spesifik ansiklopedik bilgi gerektiren sorularda genel/yaygın Türkçe kalıplar üretmesi (bilgi halüsinasyonu).\n"
+            )
+
+        with open(seq_ornek_yolu, "w", encoding="utf-8") as f:
+            f.write(seq_metin)
+
 
 def ana_degerlendirme():
+    parser = argparse.ArgumentParser(description="Türkçe Diyalog Ajanı Değerlendirme Betiği")
+    parser.add_argument("--model", choices=["all", "baseline", "seq2seq"], default="all")
+    args = parser.parse_args()
+
     proje_dizini = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     veri_klasoru = os.path.join(proje_dizini, "data")
-    model_yolu = os.path.join(proje_dizini, "models", "tfidf_baseline.pkl")
+    model_klasoru = os.path.join(proje_dizini, "models")
     sonuc_klasoru = os.path.join(proje_dizini, "results")
-
     os.makedirs(sonuc_klasoru, exist_ok=True)
-
-    print(f"Model yükleniyor: {model_yolu}")
-    model = TfidfRetrievalBaseline.yukle(model_yolu)
 
     with open(os.path.join(veri_klasoru, "val.json"), "r", encoding="utf-8") as f:
         val_veri = json.load(f)
     with open(os.path.join(veri_klasoru, "test.json"), "r", encoding="utf-8") as f:
         test_veri = json.load(f)
 
-    val_metrikler, _ = veri_setini_degerlendir(model, val_veri, "Doğrulama (Validation)")
-    test_metrikler, test_detaylar = veri_setini_degerlendir(model, test_veri, "Test")
+    base_val, base_test, base_detaylar = None, None, []
+    seq_val, seq_test, seq_detaylar = None, None, []
 
-    rapor = "=== TF-IDF + KOSİNÜS BENZERLİĞİ BASELINE MODEL SONUÇLARI ===\n\n"
-    rapor += "1. Doğrulama (Validation) Seti Metrikleri (%):\n"
-    for k, v in val_metrikler.items():
-        rapor += f"   - {k:<28}: %{v:.2f}\n"
+    if args.model in ("all", "baseline"):
+        base_yolu = os.path.join(model_klasoru, "tfidf_baseline.pkl")
+        if os.path.exists(base_yolu):
+            base_model = TfidfRetrievalBaseline.yukle(base_yolu)
+            base_val, _ = baseline_veri_setini_degerlendir(base_model, val_veri, "Doğrulama (Validation)")
+            base_test, base_detaylar = baseline_veri_setini_degerlendir(base_model, test_veri, "Test")
 
-    rapor += "\n2. Test Seti Nihai Metrikleri (%):\n"
-    for k, v in test_metrikler.items():
-        rapor += f"   - {k:<28}: %{v:.2f}\n"
+            rapor = "=== TF-IDF + KOSİNÜS BENZERLİĞİ BASELINE MODEL SONUÇLARI ===\n\n"
+            rapor += "1. Doğrulama (Validation) Seti Metrikleri (%):\n"
+            for k, v in base_val.items():
+                rapor += f"   - {k:<28}: %{v:.2f}\n"
+            rapor += "\n2. Test Seti Nihai Metrikleri (%):\n"
+            for k, v in base_test.items():
+                rapor += f"   - {k:<28}: %{v:.2f}\n"
+            rapor += (
+                "\nNot: Perplexity (PPL) metriği olasılıksal dil modellerine (Transformer vb.) özgüdür;\n"
+                "TF-IDF bilgi getirme (retrieval) modeli kelime olasılık dağılımı üretmediği için PPL hesaplanmaz.\n"
+            )
+            with open(os.path.join(sonuc_klasoru, "baseline_metrikler.txt"), "w", encoding="utf-8") as f:
+                f.write(rapor)
+            print("\n" + rapor)
 
-    rapor += (
-        "\nNot: Perplexity (PPL) metriği olasılıksal dil modellerine (Transformer vb.) özgüdür;\n"
-        "TF-IDF bilgi getirme (retrieval) modeli kelime olasılık dağılımı üretmediği için PPL hesaplanmaz.\n"
-    )
+    if args.model in ("all", "seq2seq"):
+        seq_yolu = os.path.join(model_klasoru, "seq2seq_transformer.pt")
+        tok_yolu = os.path.join(model_klasoru, "bpe_tokenizer.json")
+        if os.path.exists(seq_yolu) and os.path.exists(tok_yolu):
+            if not torch.cuda.is_available():
+                torch.set_num_threads(os.cpu_count() or 8)
+            device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+            tokenizer = SubwordBPETokenizer.yukle(tok_yolu)
+            seq_model, ekstra = Seq2SeqTransformer.yukle(seq_yolu, device=device)
 
-    print("\n" + rapor)
+            seq_val, _ = seq2seq_veri_setini_degerlendir(seq_model, tokenizer, val_veri, "Doğrulama (Validation)", device=device)
+            seq_test, seq_detaylar = seq2seq_veri_setini_degerlendir(seq_model, tokenizer, test_veri, "Test", device=device)
 
-    metrik_yolu = os.path.join(sonuc_klasoru, "baseline_metrikler.txt")
-    with open(metrik_yolu, "w", encoding="utf-8") as f:
-        f.write(rapor)
+            seq_rapor = "=== SEQ2SEQ TRANSFORMER (INITIAL DL MODEL) SONUÇLARI ===\n\n"
+            seq_rapor += f"Eğitilebilir Parametre Sayısı : {seq_model.parametre_sayisi():,}\n"
+            seq_rapor += f"En İyi Doğrulama Epochu       : {ekstra.get('best_epoch', '-')}\n\n"
+            seq_rapor += "1. Doğrulama (Validation) Seti Metrikleri:\n"
+            for k, v in seq_val.items():
+                birim = "" if "Loss" in k or "PPL" in k else "%"
+                seq_rapor += f"   - {k:<28}: {birim}{v:.2f}\n"
+            seq_rapor += "\n2. Test Seti Nihai Metrikleri:\n"
+            for k, v in seq_test.items():
+                birim = "" if "Loss" in k or "PPL" in k else "%"
+                seq_rapor += f"   - {k:<28}: {birim}{v:.2f}\n"
 
-    hata_yolu = os.path.join(sonuc_klasoru, "hata_analizi_ornekleri.txt")
-    hata_analizi_kaydet(test_detaylar, hata_yolu)
-    print(f"Metrikler '{metrik_yolu}' dosyasına kaydedildi.")
-    print(f"5 doğru / 5 hatalı örnek analizi '{hata_yolu}' dosyasına kaydedildi.")
+            with open(os.path.join(sonuc_klasoru, "seq2seq_metrikler.txt"), "w", encoding="utf-8") as f:
+                f.write(seq_rapor)
+            print("\n" + seq_rapor)
+
+    if base_test and seq_test:
+        karsilastirma_grafigi_ciz(base_test, seq_test, sonuc_klasoru)
+        kars_metin = (
+            "=== MODEL KARŞILAŞTIRMA TABLOSU (TEST SETİ) ===\n"
+            f"{'Metrik':<22} | {'TF-IDF Baseline':<18} | {'Seq2Seq Transformer':<20}\n"
+            + "-" * 66 + "\n"
+        )
+        for m in ["BLEU-1", "BLEU-2", "BLEU-4", "ROUGE-1", "ROUGE-2", "ROUGE-L"]:
+            kars_metin += f"{m:<22} | %{base_test[m]:<17.2f} | %{seq_test[m]:<19.2f}\n"
+        kars_metin += f"{'Perplexity (PPL)':<22} | {'Hesaplanamaz (N/A)':<18} | {seq_test['Perplexity (PPL)']:<20.2f}\n"
+
+        with open(os.path.join(sonuc_klasoru, "model_karsilastirma_tablosu.txt"), "w", encoding="utf-8") as f:
+            f.write(kars_metin)
+        print("\n" + kars_metin)
+
+    if base_detaylar:
+        hata_analizi_kaydet(
+            base_detaylar,
+            seq_detaylar,
+            os.path.join(sonuc_klasoru, "hata_analizi_ornekleri.txt"),
+            os.path.join(sonuc_klasoru, "seq2seq_ornek_cevaplar.txt"),
+        )
 
 
 if __name__ == "__main__":

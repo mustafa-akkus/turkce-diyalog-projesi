@@ -1,0 +1,14 @@
+=== ALT-KELİME (SUBWORD BPE) TOKENİZASYON ANALİZİ ===
+BPE Sözlük Boyutu (Vocab Size)     : 6000 token
+Birleştirme Kuralı (Merges) Sayısı : 5912
+Ortalama Soru Token Uzunluğu       : 15.37 token (%95 Persentil: 30 token)
+Ortalama Cevap Token Uzunluğu      : 45.73 token (%95 Persentil: 306 token)
+Bilinmeyen Token (<unk> / OOV)     : %0.0008
+Seçilen Seq2Seq Sabit Eşik         : MAX_INPUT_LEN=40, MAX_OUTPUT_LEN=64
+
+Örnek Türkçe Kelimelerin BPE Alt-Kelime Parçalanması:
+  - üniversitelerin          -> üniversit + elerin</w>
+  - osmanlı                  -> osmanlı</w>
+  - cumhuriyetimizin         -> cumhur + iy + et + im + izin</w>
+  - değerlendirilmektedir    -> değerlendir + il + mektedir</w>
+  - öğreniyorum              -> öğren + iyorum</w>

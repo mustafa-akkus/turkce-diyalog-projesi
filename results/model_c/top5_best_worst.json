@@ -1,0 +1,143 @@
+{
+  "selection_metric": "model_c_rouge_l (ROUGE-L %)",
+  "total_test_samples": 1943,
+  "top5_best": [
+    {
+      "test_index": 740,
+      "question": "Hindistan'de hangi para birimi kullanılıyor",
+      "reference_answer": "Hindistan'de Rupi kullanılır.",
+      "model_a_baseline_prediction": "Rusya'de Ruble kullanılır.",
+      "model_b_seq2seq_prediction": "istanbul da",
+      "model_c_gpt2_prediction": "Hindistan'de Rupi kullanılır.",
+      "model_a_rouge_l": 50.0,
+      "model_b_rouge_l": 0.0,
+      "model_c_rouge_l": 100.0,
+      "model_c_bleu_1": 100.0,
+      "model_c_rouge_1": 100.0
+    },
+    {
+      "test_index": 962,
+      "question": "fransa başkenti",
+      "reference_answer": "Fransa'nin başkenti Paris.",
+      "model_a_baseline_prediction": "Türkiye'nin başkenti Ankara.",
+      "model_b_seq2seq_prediction": "osmanlı devleti nin başkenti kahire",
+      "model_c_gpt2_prediction": "Fransa'nin başkenti Paris.",
+      "model_a_rouge_l": 50.0,
+      "model_b_rouge_l": 44.44,
+      "model_c_rouge_l": 100.0,
+      "model_c_bleu_1": 100.0,
+      "model_c_rouge_1": 100.0
+    },
+    {
+      "test_index": 1398,
+      "question": "Darbe sonrasında iktidar kimin eline geçmiştir ?",
+      "reference_answer": "İttihat ve Terakki'nin",
+      "model_a_baseline_prediction": "Osmanlı",
+      "model_b_seq2seq_prediction": "ı mustafa nın",
+      "model_c_gpt2_prediction": "İttihat ve Terakki'nin",
+      "model_a_rouge_l": 0.0,
+      "model_b_rouge_l": 0.0,
+      "model_c_rouge_l": 100.0,
+      "model_c_bleu_1": 100.0,
+      "model_c_rouge_1": 100.0
+    },
+    {
+      "test_index": 1414,
+      "question": "Almanya başkenti?",
+      "reference_answer": "Almanya'nin başkenti Berlin.",
+      "model_a_baseline_prediction": "Almanya, Avrupa'nın en büyük ekonomisine sahip, teknoloji ve mühendislikte lider bir ülkedir.",
+      "model_b_seq2seq_prediction": "türkiye nin başkenti kahire",
+      "model_c_gpt2_prediction": "Almanya'nin başkenti Berlin.",
+      "model_a_rouge_l": 11.76,
+      "model_b_rouge_l": 50.0,
+      "model_c_rouge_l": 100.0,
+      "model_c_bleu_1": 100.0,
+      "model_c_rouge_1": 100.0
+    },
+    {
+      "test_index": 1858,
+      "question": "Muhibbe Darga 1975'te hangi kurumun üyesi olmuştur?",
+      "reference_answer": "Türk Tarih Kurumu",
+      "model_a_baseline_prediction": "Türk Tarih Kurumu",
+      "model_b_seq2seq_prediction": "istanbul üniversitesi",
+      "model_c_gpt2_prediction": "Türk Tarih Kurumu",
+      "model_a_rouge_l": 100.0,
+      "model_b_rouge_l": 0.0,
+      "model_c_rouge_l": 100.0,
+      "model_c_bleu_1": 100.0,
+      "model_c_rouge_1": 100.0
+    }
+  ],
+  "top5_worst": [
+    {
+      "test_index": 1707,
+      "question": "Erol Tümertekin University Of Wisconsin’de kimin öğrencisi olmuştur?",
+      "reference_answer": "coğrafi metodolojinin önde gelen adlarından Richard Hartshorne’nun, iklim çalışmalarıyla ünlü Glenn Trewartha’nın, ünlü fiziki coğrafyacı Vernor Finch’in ve o sıralarda adı geçen üniversitede misafir öğretim üyesi olarak bulunan, Alman \"çağdaş\" coğrafyasının önderlerinden Carl Troll’ün",
+      "model_a_baseline_prediction": "ABD.’de",
+      "model_b_seq2seq_prediction": "osmanlı imparatorluğu nun",
+      "model_c_gpt2_prediction": "Prof. Dr. Isaac Newton’un",
+      "model_a_rouge_l": 0.0,
+      "model_b_rouge_l": 4.88,
+      "model_c_rouge_l": 0.0,
+      "model_c_bleu_1": 0.0,
+      "model_c_rouge_1": 0.0,
+      "error_diagnosis": "Eksik Kapsam / Kısa Özetleyici Yanıt (Under-generation)"
+    },
+    {
+      "test_index": 285,
+      "question": "İstanbul'un Fethi'nin alanı nedir?",
+      "reference_answer": "Klasik Antik Çağ ve Orta Çağ'ın kültür hazineleriyle dolu olan şehri yakıp yok eden Haçlılar; 1204'te, kendi Orta Çağ ve Katolik inançlarına uyan Latin İmparatorluğu'nu kurdular ve Bizans İmparatorluğu'nun parçalanmasına neden oldular.",
+      "model_a_baseline_prediction": "İstanbul'un Fethi, Kostantiniyye'nin Fethi veya Batı dünyasındaki adıyla Konstantinopolis'in Düşüşü (Yunanca: Άλωση της Κωνσταντινούπολης), 6 Nisan – 29 Mayıs 1453 tarihleri arasında, 53 gün süren yoğun bir kuşatmanın sonucunda Osmanlı padişahı II.",
+      "model_b_seq2seq_prediction": "istanbul a",
+      "model_c_gpt2_prediction": "İstanbul'un fethi, Fatih Sultan Mehmet'in İstanbul'u fethetmesi ile başlar.",
+      "model_a_rouge_l": 0.0,
+      "model_b_rouge_l": 0.0,
+      "model_c_rouge_l": 0.0,
+      "model_c_bleu_1": 0.0,
+      "model_c_rouge_1": 0.0,
+      "error_diagnosis": "Sayısal / Tarihsel Olgusal Bilgi Halüsinasyonu (Insufficient Entity Memorization)"
+    },
+    {
+      "test_index": 920,
+      "question": "Türü ne olduğu sorulacak bir satranç tahtası üzerinde kilit taşların sayısı kaçtır?",
+      "reference_answer": "Türü ne olduğu sorulacak bir satranç tahtası üzerinde kilit taşların sayısı 8'dir. Kilit taşı, satranç tahtasının köşeleri ve orta kısımlarında bulunan taşlardır. Bu taşlar, satranç tahtasının şeklini belirler ve oyunun kurallarını etkiler.",
+      "model_a_baseline_prediction": "2",
+      "model_b_seq2seq_prediction": "360",
+      "model_c_gpt2_prediction": "10",
+      "model_a_rouge_l": 0.0,
+      "model_b_rouge_l": 0.0,
+      "model_c_rouge_l": 0.0,
+      "model_c_bleu_1": 0.0,
+      "model_c_rouge_1": 0.0,
+      "error_diagnosis": "Sayısal / Tarihsel Olgusal Bilgi Halüsinasyonu (Insufficient Entity Memorization)"
+    },
+    {
+      "test_index": 798,
+      "question": "Oltenitsa nerede geçen bir dizi çarpışmadır ?",
+      "reference_answer": "Bükreş'in 60 km güney doğusunda Tuna Nehrinin kuzey kıyısında yer alan Oltenitsa (günümüzde Olteniţa, Călăraşi ili, Romanya) ve karşı kıyıdaki Turtukaya (günümüzde Tutrakan, Silistre ili, Bulgaristan) kasabalarının olduğu bölgede",
+      "model_a_baseline_prediction": "Osmanlı ve Rus orduları arasında",
+      "model_b_seq2seq_prediction": "istanbul da",
+      "model_c_gpt2_prediction": "Kiev'de",
+      "model_a_rouge_l": 5.26,
+      "model_b_rouge_l": 0.0,
+      "model_c_rouge_l": 0.0,
+      "model_c_bleu_1": 0.0,
+      "model_c_rouge_1": 0.0,
+      "error_diagnosis": "Sayısal / Tarihsel Olgusal Bilgi Halüsinasyonu (Insufficient Entity Memorization)"
+    },
+    {
+      "test_index": 1425,
+      "question": "Mustafa Kemal Atatürk ne zaman gerçekleşti?",
+      "reference_answer": "Mustafa Kemal Atatürk (1881, Selanik - 10 Kasım 1938, İstanbul), Türk mareşal, devlet adamı, yazar, Türk Kurtuluş Savaşı'nın başkomutanı, Türkiye Cumhuriyeti'nin kurucusu ve ilk cumhurbaşkanıdır.",
+      "model_a_baseline_prediction": "Mustafa Kemal Atatürk (1881, Selanik - 10 Kasım 1938, İstanbul), Türk mareşal, devlet adamı, yazar, Türk Kurtuluş Savaşı'nın başkomutanı, Türkiye Cumhuriyeti'nin kurucusu ve ilk cumhurbaşkanıdır.",
+      "model_b_seq2seq_prediction": "1566 yılında",
+      "model_c_gpt2_prediction": "19 Mayıs 1919'da",
+      "model_a_rouge_l": 100.0,
+      "model_b_rouge_l": 0.0,
+      "model_c_rouge_l": 0.0,
+      "model_c_bleu_1": 0.0,
+      "model_c_rouge_1": 0.0,
+      "error_diagnosis": "Sayısal / Tarihsel Olgusal Bilgi Halüsinasyonu (Insufficient Entity Memorization)"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "param_count": 2204528,
+  "total_time_sec": 441.04,
+  "hyperparameters": {
+    "vocab_size": 6000,
+    "d_model": 128,
+    "nhead": 4,
+    "num_encoder_layers": 2,
+    "num_decoder_layers": 2,
+    "dim_feedforward": 256,
+    "dropout": 0.15,
+    "batch_size": 128,
+    "learning_rate": 0.0012,
+    "epochs": 10,
+    "max_input_len": 32,
+    "max_output_len": 36,
+    "optimizer": "AdamW (weight_decay=1e-4)",
+    "scheduler": "CosineAnnealingLR"
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 7.6435,
+      "val_loss": 7.579,
+      "train_ppl": 2087.02,
+      "val_ppl": 1956.59,
+      "lr": 0.001173,
+      "epoch_time_sec": 46.37
+    },
+    {
+      "epoch": 2,
+      "train_loss": 7.3013,
+      "val_loss": 7.0029,
+      "train_ppl": 1482.24,
+      "val_ppl": 1099.85,
+      "lr": 0.001095,
+      "epoch_time_sec": 42.95
+    },
+    {
+      "epoch": 3,
+      "train_loss": 6.4196,
+      "val_loss": 6.0177,
+      "train_ppl": 613.73,
+      "val_ppl": 410.63,
+      "lr": 0.000972,
+      "epoch_time_sec": 42.91
+    },
+    {
+      "epoch": 4,
+      "train_loss": 5.7026,
+      "val_loss": 5.7105,
+      "train_ppl": 299.65,
+      "val_ppl": 302.03,
+      "lr": 0.000819,
+      "epoch_time_sec": 46.38
+    },
+    {
+      "epoch": 5,
+      "train_loss": 5.2475,
+      "val_loss": 5.4709,
+      "train_ppl": 190.1,
+      "val_ppl": 237.66,
+      "lr": 0.000648,
+      "epoch_time_sec": 45.61
+    },
+    {
+      "epoch": 6,
+      "train_loss": 4.9734,
+      "val_loss": 5.3366,
+      "train_ppl": 144.52,
+      "val_ppl": 207.81,
+      "lr": 0.000477,
+      "epoch_time_sec": 43.52
+    },
+    {
+      "epoch": 7,
+      "train_loss": 4.7708,
+      "val_loss": 5.2392,
+      "train_ppl": 118.02,
+      "val_ppl": 188.52,
+      "lr": 0.000324,
+      "epoch_time_sec": 44.96
+    },
+    {
+      "epoch": 8,
+      "train_loss": 4.6265,
+      "val_loss": 5.1827,
+      "train_ppl": 102.15,
+      "val_ppl": 178.17,
+      "lr": 0.000201,
+      "epoch_time_sec": 42.56
+    },
+    {
+      "epoch": 9,
+      "train_loss": 4.5388,
+      "val_loss": 5.1581,
+      "train_ppl": 93.58,
+      "val_ppl": 173.84,
+      "lr": 0.000123,
+      "epoch_time_sec": 42.41
+    },
+    {
+      "epoch": 10,
+      "train_loss": 4.4852,
+      "val_loss": 5.1433,
+      "train_ppl": 88.69,
+      "val_ppl": 171.27,
+      "lr": 9.6e-05,
+      "epoch_time_sec": 43.24
+    }
+  ]
+}

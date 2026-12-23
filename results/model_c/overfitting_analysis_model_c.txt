@@ -1,0 +1,6 @@
+=== YÖNERGE MADDE 11: AŞIRI ÖĞRENME (OVERFITTING) ANALİZİ — MODEL C ===
+Soru: Model aşırı öğreniyor mu? Nasıl anlıyoruz? (Is the model overfitting? How do you know?)
+
+1. Yakınsama Özeti : Epoch 1 (Train Loss=2.7740, Val Loss=2.5324, Val PPL=12.58) -> En İyi Epoch 3 (Train Loss=2.5145, Val Loss=2.4512, Val PPL=11.60).
+2. Teşhis ve Kanıt : Eğitim kaybı (2.7740 -> 2.5145) ve doğrulama kaybı (2.5324 -> 2.4512) paralel biçimde azalmış, genelleme farkı (-0.0633) çok düşük kalmıştır. Model aşırı öğrenme göstermeden kararlı yakınsamıştır.
+3. Düzenlileştirme : 355M parametrenin yalnızca düşük dereceli LoRA alt-uzayı (r=16) eğitilmiş, temel ağırlıklar dondurulmuş, LoRA Dropout (0.1), AdamW Weight Decay (0.01) ve Early Stopping uygulanarak aşırı öğrenme engellenmiştir.

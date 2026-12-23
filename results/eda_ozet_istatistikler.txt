@@ -1,21 +1,21 @@
 === KEŞİFSEL VERİ ANALİZİ (EDA) ÖZETİ ===
-Toplam Benzersiz Örnek Sayısı : 19431
-Toplam Kelime Haznesi (Vocab) : 58426 benzersiz kelime
+Toplam Benzersiz Örnek Sayısı : 19428
+Toplam Kelime Haznesi (Vocab) : 58425 benzersiz kelime
 Ortalama Soru Uzunluğu        : 8.69 kelime (Min: 1, Maks: 1693)
-Ortalama Cevap Uzunluğu       : 29.01 kelime (Min: 0, Maks: 553)
+Ortalama Cevap Uzunluğu       : 29.01 kelime (Min: 1, Maks: 553)
 
 Sorularda En Sık Geçen 15 Kelime:
-  - hangi: 4233
+  - hangi: 4232
   - ne: 2957
   - ve: 2265
-  - nedir: 2047
+  - nedir: 2045
   - bir: 1815
   - nasıl: 1586
-  - için: 1197
+  - için: 1196
   - kaç: 1154
   - kim: 1075
-  - nin: 1061
   - en: 1061
+  - nin: 1059
   - zaman: 1030
   - ile: 1010
   - osmanlı: 988

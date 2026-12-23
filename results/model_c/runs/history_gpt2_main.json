@@ -1,0 +1,66 @@
+{
+  "exp_name": "gpt2_main",
+  "environment": {
+    "seed": 42,
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "gpu": {
+      "cuda_available": true,
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "vram_gb": 4.0,
+      "compute_capability": "8.6",
+      "cuda_version": "12.8",
+      "bf16_supported": true
+    }
+  },
+  "precision": "bf16_amp",
+  "peak_vram_gb": 1.925,
+  "total_time_sec": 1683.74,
+  "best_epoch": 3,
+  "best_val_loss": 2.4512,
+  "best_val_ppl": 11.6,
+  "nan_skipped_batches": 0,
+  "trainable_params": 4325376,
+  "total_params": 359148544,
+  "trainable_pct": 1.2043,
+  "overfitting_analysis": "=== YÖNERGE MADDE 11: AŞIRI ÖĞRENME (OVERFITTING) ANALİZİ — MODEL C ===\nSoru: Model aşırı öğreniyor mu? Nasıl anlıyoruz? (Is the model overfitting? How do you know?)\n\n1. Yakınsama Özeti : Epoch 1 (Train Loss=2.7740, Val Loss=2.5324, Val PPL=12.58) -> En İyi Epoch 3 (Train Loss=2.5145, Val Loss=2.4512, Val PPL=11.60).\n2. Teşhis ve Kanıt : Eğitim kaybı (2.7740 -> 2.5145) ve doğrulama kaybı (2.5324 -> 2.4512) paralel biçimde azalmış, genelleme farkı (-0.0633) çok düşük kalmıştır. Model aşırı öğrenme göstermeden kararlı yakınsamıştır.\n3. Düzenlileştirme : 355M parametrenin yalnızca düşük dereceli LoRA alt-uzayı (r=16) eğitilmiş, temel ağırlıklar dondurulmuş, LoRA Dropout (0.1), AdamW Weight Decay (0.01) ve Early Stopping uygulanarak aşırı öğrenme engellenmiştir.",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 2.774,
+      "val_loss": 2.5324,
+      "generalization_gap": -0.2416,
+      "train_ppl": 16.02,
+      "val_ppl": 12.58,
+      "lr": 0.00016478,
+      "peak_vram_gb": 1.925,
+      "epoch_time_sec": 567.83
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.5751,
+      "val_loss": 2.4575,
+      "generalization_gap": -0.1176,
+      "train_ppl": 13.13,
+      "val_ppl": 11.68,
+      "lr": 5.803e-05,
+      "peak_vram_gb": 1.925,
+      "epoch_time_sec": 556.92
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.5145,
+      "val_loss": 2.4512,
+      "generalization_gap": -0.0632,
+      "train_ppl": 12.36,
+      "val_ppl": 11.6,
+      "lr": 0.0,
+      "peak_vram_gb": 1.925,
+      "epoch_time_sec": 556.38
+    }
+  ]
+}

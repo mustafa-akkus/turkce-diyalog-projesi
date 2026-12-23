@@ -21,3 +21,8 @@ node_modules/
 Thumbs.db
 .vscode/
 .idea/
+
+# Intermediate training run checkpoints & archived drafts (final best models are kept in models/)
+models/gpt2_runs/
+archive_turna_draft/
+report/Mustafa_Icin_*

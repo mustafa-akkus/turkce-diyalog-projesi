@@ -1,0 +1,61 @@
+=== SEQ2SEQ TRANSFORMER NİTEL ÜRETİM VE HATA ANALİZİ ===
+
+1. BAŞARILI / YÜKSEK ÖRTÜŞMELİ 5 ÜRETİM ÖRNEĞİ:
+
+[Seq2Seq Başarılı #1] (ROUGE-1: %100.00 | BLEU-1: %100.00)
+- Soru             : III. Osman 30 Ekim 1757 tarihinde nerede ölmüştür?
+- Referans Cevap   : İstanbul'da
+- Üretilen Cevap   : istanbul da
+
+[Seq2Seq Başarılı #2] (ROUGE-1: %100.00 | BLEU-1: %100.00)
+- Soru             : Uzun Hasan, yeğeni Murad’ı nereye gönderdi?
+- Referans Cevap   : İstanbul’a
+- Üretilen Cevap   : istanbul a
+
+[Seq2Seq Başarılı #3] (ROUGE-1: %100.00 | BLEU-1: %100.00)
+- Soru             : Kim Fatih Sultan Mehmet'in ve Kanuni Sultan Süleyman'ın yaptıkları yasaları yeniden düzenlemek istedi?
+- Referans Cevap   : II. Osman
+- Üretilen Cevap   : ıı osman
+
+[Seq2Seq Başarılı #4] (ROUGE-1: %100.00 | BLEU-1: %100.00)
+- Soru             : Avrupa'nın büyük güçleri savaşı önlemek için Tersane Konferansı'nı nerede toplamışlar ?
+- Referans Cevap   : İstanbul'da
+- Üretilen Cevap   : istanbul da
+
+[Seq2Seq Başarılı #5] (ROUGE-1: %100.00 | BLEU-1: %100.00)
+- Soru             : IV. Mehmed'in babası kimdir?
+- Referans Cevap   : Sultan İbrahim
+- Üretilen Cevap   : sultan ibrahim
+
+
+2. KARŞILAŞILAN ZORLUKLAR / HATALI ÜRETİM ÖRNEKLERİ (HALÜSİNASYON & GENELLEME):
+
+[Seq2Seq Hatalı #1] (ROUGE-1: %0.00)
+- Soru             : Albertus’a nispet edilen kitap nedir?
+- Referans Cevap   : Speculum astronomiae
+- Üretilen Cevap   : türk tarih kurumu
+- Hata Nedeni      : Sıfırdan eğitilen hafif Seq2Seq modelinin spesifik ansiklopedik bilgi gerektiren sorularda genel/yaygın Türkçe kalıplar üretmesi (bilgi halüsinasyonu).
+
+[Seq2Seq Hatalı #2] (ROUGE-1: %0.00)
+- Soru             : Osman Nuri Paşa nereye çekilmekle yetindi ?
+- Referans Cevap   : yakınında bulunan Plevne'ye
+- Üretilen Cevap   : istanbul a
+- Hata Nedeni      : Sıfırdan eğitilen hafif Seq2Seq modelinin spesifik ansiklopedik bilgi gerektiren sorularda genel/yaygın Türkçe kalıplar üretmesi (bilgi halüsinasyonu).
+
+[Seq2Seq Hatalı #3] (ROUGE-1: %0.00)
+- Soru             : Lehistan'ın güçsüz duruma düşürülmesi, uzun vadede hangi ülkelerin Lehistan ve Osmanlı İmparatorluğu aleyhine güçlenmesine yol açtı?
+- Referans Cevap   : Rusya'nın ve Avusturya'nın
+- Üretilen Cevap   : osmanlı devleti
+- Hata Nedeni      : Sıfırdan eğitilen hafif Seq2Seq modelinin spesifik ansiklopedik bilgi gerektiren sorularda genel/yaygın Türkçe kalıplar üretmesi (bilgi halüsinasyonu).
+
+[Seq2Seq Hatalı #4] (ROUGE-1: %0.00)
+- Soru             : IV. Murad, Bağdat Seferi'nden dönüşte kendisine ne gelerek yatağa düştü?
+- Referans Cevap   : şiddetli bir baş ağrısı ve ardından titreme
+- Üretilen Cevap   : osmanlı devleti
+- Hata Nedeni      : Sıfırdan eğitilen hafif Seq2Seq modelinin spesifik ansiklopedik bilgi gerektiren sorularda genel/yaygın Türkçe kalıplar üretmesi (bilgi halüsinasyonu).
+
+[Seq2Seq Hatalı #5] (ROUGE-1: %0.00)
+- Soru             : İTÜRO labirent kategorisinde labirentteki duvarların yüksekliği kaç cmdir?
+- Referans Cevap   : 20cm
+- Üretilen Cevap   : iki yıl
+- Hata Nedeni      : Sıfırdan eğitilen hafif Seq2Seq modelinin spesifik ansiklopedik bilgi gerektiren sorularda genel/yaygın Türkçe kalıplar üretmesi (bilgi halüsinasyonu).

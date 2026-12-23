@@ -1,0 +1,304 @@
+[
+  {
+    "sample_id": 1,
+    "test_index": 740,
+    "tag": "basarili_ornek",
+    "question": "Hindistan'de hangi para birimi kullanılıyor",
+    "reference_answer": "Hindistan'de Rupi kullanılır.",
+    "generated_answer": "Hindistan'de Rupi kullanılır.",
+    "image_file": "xai_causal_attention_1.png",
+    "averaged_top_layers": "21..24",
+    "question_subwords": [
+      "Hindistan",
+      "'d",
+      "e",
+      "·hangi",
+      "·para",
+      "·birimi",
+      "·kullanılıyor"
+    ],
+    "answer_subwords": [
+      "·Hindistan",
+      "'d",
+      "e",
+      "·R",
+      "up",
+      "i",
+      "·kullanılır",
+      "."
+    ],
+    "top_alignments": [
+      {
+        "generated_subword": "·Hindistan",
+        "most_attended_question_subword": "Hindistan",
+        "normalized_question_attention": 0.3078,
+        "raw_question_attention_mass": 0.5599
+      },
+      {
+        "generated_subword": "'d",
+        "most_attended_question_subword": "'d",
+        "normalized_question_attention": 0.3724,
+        "raw_question_attention_mass": 0.5556
+      },
+      {
+        "generated_subword": "e",
+        "most_attended_question_subword": "'d",
+        "normalized_question_attention": 0.6619,
+        "raw_question_attention_mass": 0.4575
+      },
+      {
+        "generated_subword": "·R",
+        "most_attended_question_subword": "'d",
+        "normalized_question_attention": 0.3159,
+        "raw_question_attention_mass": 0.3858
+      },
+      {
+        "generated_subword": "up",
+        "most_attended_question_subword": "'d",
+        "normalized_question_attention": 0.667,
+        "raw_question_attention_mass": 0.452
+      },
+      {
+        "generated_subword": "i",
+        "most_attended_question_subword": "'d",
+        "normalized_question_attention": 0.6301,
+        "raw_question_attention_mass": 0.4813
+      },
+      {
+        "generated_subword": "·kullanılır",
+        "most_attended_question_subword": "'d",
+        "normalized_question_attention": 0.4253,
+        "raw_question_attention_mass": 0.408
+      },
+      {
+        "generated_subword": ".",
+        "most_attended_question_subword": "'d",
+        "normalized_question_attention": 0.3829,
+        "raw_question_attention_mass": 0.3461
+      }
+    ]
+  },
+  {
+    "sample_id": 2,
+    "test_index": 962,
+    "tag": "basarili_ornek",
+    "question": "fransa başkenti",
+    "reference_answer": "Fransa'nin başkenti Paris.",
+    "generated_answer": "Fransa'nin başkenti Paris.",
+    "image_file": "xai_causal_attention_2.png",
+    "averaged_top_layers": "21..24",
+    "question_subwords": [
+      "f",
+      "rans",
+      "a",
+      "·başkenti"
+    ],
+    "answer_subwords": [
+      "·Fransa",
+      "'",
+      "nin",
+      "·başkenti",
+      "·Paris",
+      "."
+    ],
+    "top_alignments": [
+      {
+        "generated_subword": "·Fransa",
+        "most_attended_question_subword": "a",
+        "normalized_question_attention": 0.482,
+        "raw_question_attention_mass": 0.2867
+      },
+      {
+        "generated_subword": "'",
+        "most_attended_question_subword": "a",
+        "normalized_question_attention": 0.4291,
+        "raw_question_attention_mass": 0.1177
+      },
+      {
+        "generated_subword": "nin",
+        "most_attended_question_subword": "a",
+        "normalized_question_attention": 0.4405,
+        "raw_question_attention_mass": 0.0761
+      },
+      {
+        "generated_subword": "·başkenti",
+        "most_attended_question_subword": "·başkenti",
+        "normalized_question_attention": 0.4726,
+        "raw_question_attention_mass": 0.1003
+      },
+      {
+        "generated_subword": "·Paris",
+        "most_attended_question_subword": "a",
+        "normalized_question_attention": 0.4601,
+        "raw_question_attention_mass": 0.0863
+      },
+      {
+        "generated_subword": ".",
+        "most_attended_question_subword": "a",
+        "normalized_question_attention": 0.3986,
+        "raw_question_attention_mass": 0.0297
+      }
+    ]
+  },
+  {
+    "sample_id": 3,
+    "test_index": 1398,
+    "tag": "basarili_ornek",
+    "question": "Darbe sonrasında iktidar kimin eline geçmiştir ?",
+    "reference_answer": "İttihat ve Terakki'nin",
+    "generated_answer": "İttihat ve Terakki'nin",
+    "image_file": "xai_causal_attention_3.png",
+    "averaged_top_layers": "21..24",
+    "question_subwords": [
+      "Darbe",
+      "·sonrasında",
+      "·iktidar",
+      "·kimin",
+      "·eline",
+      "·geçmiştir",
+      "·?"
+    ],
+    "answer_subwords": [
+      "·İttihat",
+      "·ve",
+      "·Terakki",
+      "'",
+      "nin"
+    ],
+    "top_alignments": [
+      {
+        "generated_subword": "·İttihat",
+        "most_attended_question_subword": "·sonrasında",
+        "normalized_question_attention": 0.3992,
+        "raw_question_attention_mass": 0.4775
+      },
+      {
+        "generated_subword": "·ve",
+        "most_attended_question_subword": "·sonrasında",
+        "normalized_question_attention": 0.4063,
+        "raw_question_attention_mass": 0.2803
+      },
+      {
+        "generated_subword": "·Terakki",
+        "most_attended_question_subword": "·sonrasında",
+        "normalized_question_attention": 0.4175,
+        "raw_question_attention_mass": 0.2581
+      },
+      {
+        "generated_subword": "'",
+        "most_attended_question_subword": "·geçmiştir",
+        "normalized_question_attention": 0.3071,
+        "raw_question_attention_mass": 0.4183
+      },
+      {
+        "generated_subword": "nin",
+        "most_attended_question_subword": "·geçmiştir",
+        "normalized_question_attention": 0.4567,
+        "raw_question_attention_mass": 0.2417
+      }
+    ]
+  },
+  {
+    "sample_id": 4,
+    "test_index": 1707,
+    "tag": "hatali_ornek",
+    "question": "Erol Tümertekin University Of Wisconsin’de kimin öğrencisi olmuştur?",
+    "reference_answer": "coğrafi metodolojinin önde gelen adlarından Richard Hartshorne’nun, iklim çalışmalarıyla ünlü Glenn Trewartha’nın, ünlü fiziki coğrafyacı Vernor Finch’in ve o sıralarda adı geçen üniversitede misafir öğretim üyesi olarak bulunan, Alman \"çağdaş\" coğrafyasının önderlerinden Carl Troll’ün",
+    "generated_answer": "Prof. Dr. Isaac Asimov",
+    "image_file": "xai_causal_attention_4.png",
+    "averaged_top_layers": "21..24",
+    "question_subwords": [
+      "Er",
+      "ol",
+      "·Tüm",
+      "ert",
+      "ekin",
+      "·University",
+      "·Of",
+      "·W",
+      "is",
+      "con",
+      "sin",
+      "’",
+      "de",
+      "·kimin",
+      "·öğrencisi",
+      "·olmuştur",
+      "?"
+    ],
+    "answer_subwords": [
+      "·Prof",
+      ".",
+      "·Dr",
+      ".",
+      "·I",
+      "sa",
+      "ac",
+      "·As",
+      "im",
+      "ov"
+    ],
+    "top_alignments": [
+      {
+        "generated_subword": "·Prof",
+        "most_attended_question_subword": "de",
+        "normalized_question_attention": 0.135,
+        "raw_question_attention_mass": 0.4794
+      },
+      {
+        "generated_subword": ".",
+        "most_attended_question_subword": "’",
+        "normalized_question_attention": 0.2179,
+        "raw_question_attention_mass": 0.4476
+      },
+      {
+        "generated_subword": "·Dr",
+        "most_attended_question_subword": "’",
+        "normalized_question_attention": 0.1925,
+        "raw_question_attention_mass": 0.3972
+      },
+      {
+        "generated_subword": ".",
+        "most_attended_question_subword": "’",
+        "normalized_question_attention": 0.2023,
+        "raw_question_attention_mass": 0.379
+      },
+      {
+        "generated_subword": "·I",
+        "most_attended_question_subword": "’",
+        "normalized_question_attention": 0.1832,
+        "raw_question_attention_mass": 0.3432
+      },
+      {
+        "generated_subword": "sa",
+        "most_attended_question_subword": "’",
+        "normalized_question_attention": 0.3674,
+        "raw_question_attention_mass": 0.3351
+      },
+      {
+        "generated_subword": "ac",
+        "most_attended_question_subword": "’",
+        "normalized_question_attention": 0.3484,
+        "raw_question_attention_mass": 0.3722
+      },
+      {
+        "generated_subword": "·As",
+        "most_attended_question_subword": "’",
+        "normalized_question_attention": 0.3421,
+        "raw_question_attention_mass": 0.3349
+      },
+      {
+        "generated_subword": "im",
+        "most_attended_question_subword": "’",
+        "normalized_question_attention": 0.4247,
+        "raw_question_attention_mass": 0.3307
+      },
+      {
+        "generated_subword": "ov",
+        "most_attended_question_subword": "’",
+        "normalized_question_attention": 0.3603,
+        "raw_question_attention_mass": 0.3775
+      }
+    ]
+  }
+]

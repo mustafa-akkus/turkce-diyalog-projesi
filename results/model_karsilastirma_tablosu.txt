@@ -1,0 +1,10 @@
+=== MODEL KARŞILAŞTIRMA TABLOSU (TEST SETİ) ===
+Metrik                 | TF-IDF Baseline    | Seq2Seq Transformer 
+------------------------------------------------------------------
+BLEU-1                 | %11.96             | %4.26               
+BLEU-2                 | %7.81              | %2.48               
+BLEU-4                 | %3.28              | %0.23               
+ROUGE-1                | %14.15             | %5.80               
+ROUGE-2                | %6.59              | %1.49               
+ROUGE-L                | %13.37             | %5.89               
+Perplexity (PPL)       | Hesaplanamaz (N/A) | 181.23              

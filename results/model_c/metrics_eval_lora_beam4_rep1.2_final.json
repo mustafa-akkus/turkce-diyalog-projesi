@@ -1,0 +1,17 @@
+{
+  "exp_name": "eval_lora_beam4_rep1.2_final",
+  "zero_shot": false,
+  "num_beams": 4,
+  "repetition_penalty": 1.2,
+  "num_test_samples": 1943,
+  "metrics": {
+    "BLEU-1": 10.369,
+    "BLEU-2": 5.6442,
+    "BLEU-4": 1.1464,
+    "ROUGE-1": 13.8203,
+    "ROUGE-2": 4.1272,
+    "ROUGE-L": 13.1739,
+    "Cross-Entropy Loss": 2.4687,
+    "Perplexity (PPL)": 11.8076
+  }
+}

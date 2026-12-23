@@ -1,0 +1,30 @@
+{
+  "exp_name": "gpt2_main",
+  "base_model_name": "ytu-ce-cosmos/turkish-gpt2-medium",
+  "best_epoch": 3,
+  "best_val_loss": 2.4512,
+  "best_val_ppl": 11.6,
+  "best_train_loss": 2.5145,
+  "best_train_ppl": 12.36,
+  "hyperparameters": {
+    "lr": 0.0002,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.1,
+    "target_modules": "c_attn,c_proj",
+    "freeze_lower_layers": false,
+    "mask_prompt_loss": true,
+    "optim": "adamw_torch",
+    "scheduler": "cosine",
+    "precision": "bf16_amp",
+    "batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "effective_batch_size": 32,
+    "max_source_len": 80,
+    "max_target_len": 96,
+    "seed": 42
+  },
+  "trainable_params": 4325376,
+  "total_params": 359148544,
+  "trainable_pct": 1.2043
+}
